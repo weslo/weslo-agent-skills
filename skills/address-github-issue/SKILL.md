@@ -65,14 +65,18 @@ until the plan is approved.
 ## 2. Branch from latest main, not from wherever you are
 
 ```bash
-git checkout main
 git fetch origin
-git pull --ff-only origin main
-git checkout -b <descriptive-kebab-branch>
+git checkout -b <descriptive-kebab-branch> origin/main
 ```
 
 Branching off a stale local main is a quiet way to create a painful merge later. Do the
 fetch even when you believe you are current — believing is cheap and wrong often enough.
+
+Branch from `origin/main` directly rather than checking out `main` first. In a worktree, a
+upool slot, or any checkout that is not the repository's main checkout, `main` is already
+checked out elsewhere and git refuses to check it out again; `git checkout main` is the step
+that failed for every session in upool's first benchmark run. Updating a local `main` that
+is not checked out is `git fetch origin main:main`, and is not needed to branch.
 
 If a branch for this work already exists from an earlier session, check whether it still
 has commits worth keeping before deleting or rebasing it.
