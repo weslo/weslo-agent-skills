@@ -77,8 +77,4 @@ Use plain frames for the image slots, not component instances. `upload_assets` a
 - **After an error,** read `safeToRetryWithoutCanvasRead` in the reply. When it is false, read the page before retrying, because part of the script may have run.
 
 ## Keep this skill current
-Whoever uses this skill also maintains it. When you finish a task that used it:
-- **Recommend improvements** to the user: a step that was missing, a trap that cost time, a limit that has changed.
-- **Point out what is stale or wrong,** and recommend removing it. Figma's MCP changes often, so check tool names, limits and the rules quoted from Figma's own skills against what the tools say now.
-- **Cut as well as add.** Drop anything Figma's own skills now cover, and anything that wouldn't change what an agent does.
-- **Keep it general.** Files, pages and conventions of one project belong in that project's guidance.
+Figma's MCP changes often. Where a tool name, a limit or a rule quoted here from Figma's own skills disagrees with what the tools or those skills say now, follow them, and record the difference with `skill-upkeep` when the task is done.
