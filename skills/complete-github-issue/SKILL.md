@@ -89,7 +89,9 @@ gh pr checks <N>          # exit 0: all passed, 1: something failed, 8: still ru
 The squash message becomes the permanent history entry for the whole branch. Do not let `gh`
 concatenate the commit subjects. Write it to a file first:
 
-- **Subject**: the PR title with the PR number appended, `<title> (#<N>)`.
+- **Subject**: the PR title with the PR number appended, `<title> (PR #<N>)`. The title usually
+  ends with the issue's number already, so `PR` tells the two apart, as in
+  `Add a dark theme (#12) (PR #34)`. Keep the space: GitHub does not link `PR#34`.
 - **Body**: what changed and why in prose, then how it was verified, then anything a future
   reader should know was deliberate or left undone. Summarize the branch, do not list its
   commits.
@@ -99,7 +101,7 @@ concatenate the commit subjects. Write it to a file first:
 
 ```bash
 gh pr merge <N> --squash --delete-branch \
-  --subject "<title> (#<N>)" --body-file <squash-message-file>
+  --subject "<title> (PR #<N>)" --body-file <squash-message-file>
 ```
 
 `--delete-branch` removes the remote branch. When you are standing on the head branch locally,
