@@ -165,8 +165,12 @@ Commit in logical units with messages that explain *why*, then:
 ```bash
 git status --short          # confirm only intended files are staged
 git push -u origin <branch>
-gh pr create --base main --title "<what changed>" --body-file <file>
+gh pr create --base main --title "<what changed> (#<N>)" --body-file <file>
 ```
+
+End the title with the number of the issue the PR addresses, in parentheses, as in
+`Add a dark theme (#12)`. When it addresses several, list them all, as in
+`Add a dark theme (#12, #15)`. A PR that addresses no issue has no number in its title.
 
 Check `git status` before staging and stage paths explicitly. Editor- or tool-generated
 churn in unrelated files (regenerated caches, atlases, lockfiles, formatting-only diffs)
